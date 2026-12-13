@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Selamat Ulang Tahun, Sayang 🎂</title>
+    <title>14 Des 2026 — Buat Sayang 🎂</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -19,108 +19,102 @@
     <!-- Layar Amplop Pembuka -->
     <div class="envelope-screen" id="envelopeScreen">
         <div class="envelope-card" id="openEnvelopeBtn">
-            <div class="stamp">14 DEC<br>2026</div>
-            <div class="envelope-flap"></div>
-            <div class="wax-seal">❤️</div>
-            <p class="env-label">Ada surat spesial dari hatiku buat</p>
-            <h1 class="env-name">Sayang ✨</h1>
-            <span class="env-tap">ketuk amplopnya buat buka</span>
+            <div class="postmark">14 • 12 • 2026</div>
+            <p class="env-to">Untuk:</p>
+            <h1 class="env-name">Sayangku 🤎</h1>
+            <p class="env-sub">ada catatan kecil dari aku buat hari spesialmu</p>
+            <span class="env-tap">ketuk buat buka suratnya</span>
         </div>
     </div>
 
-    <!-- Tombol Musik Mengambang -->
+    <!-- Tombol Musik -->
     <button type="button" class="music-btn" id="musicToggle" aria-label="Kontrol Lagu">
-        <span class="disc" id="musicDisc">💿</span>
+        <span class="disc" id="musicDisc">🎵</span>
         <span id="musicLabel">Lagu Nyala</span>
     </button>
 
-    <!-- Konten Utama Jurnal -->
-    <main class="scrapbook" id="mainContent">
+    <!-- Halaman Buku Catatan Utama -->
+    <main class="notebook" id="mainContent">
 
-        <!-- Header Tanggal & Judul -->
-        <header class="paper-sheet hero-sheet">
-            <div class="tape tape-top"></div>
-            <span class="date-tag">Edisi Spesial • 14 Desember 2026</span>
-            <h1 class="main-title">Happy Birthday,<br>Sayangku! 🧸🎂</h1>
-            <p class="subtitle">
-                Hari ini adalah hari lahirnya perempuan paling cantik, paling sabar, dan paling berarti yang selalu jadi alasan aku tersenyum setiap hari.
+        <!-- Bagian 1: Cover / Pembuka -->
+        <header class="note-card cover-card">
+            <div class="tape-strip tape-center"></div>
+            <span class="mini-label">14 Desember 2026</span>
+            <h1 class="hand-title">Selamat Ulang Tahun,<br>Sayang! 🎂</h1>
+            <p class="intro-copy">
+                Hari ini harinya cewek paling cantik, paling sabar, dan yang paling sering bikin aku senyum-senyum sendiri.
             </p>
 
-            <!-- Kotak Hitung Mundur -->
-            <div class="countdown-box" id="countdownBox">
-                <p class="cd-caption" id="cdCaption">Menuju 14 Desember 2026:</p>
-                <div class="cd-grid" id="cdGrid">
-                    <div class="cd-item"><span id="days">00</span><small>Hari</small></div>
-                    <div class="cd-item"><span id="hours">00</span><small>Jam</small></div>
-                    <div class="cd-item"><span id="minutes">00</span><small>Menit</small></div>
-                    <div class="cd-item"><span id="seconds">00</span><small>Detik</small></div>
+            <div class="cd-strip" id="countdownBox">
+                <p class="cd-label" id="cdCaption">Hitung mundur ke 14 Des 2026:</p>
+                <div class="cd-row" id="cdGrid">
+                    <div class="cd-cell"><strong id="days">00</strong><span>hari</span></div>
+                    <div class="cd-cell"><strong id="hours">00</strong><span>jam</span></div>
+                    <div class="cd-cell"><strong id="minutes">00</strong><span>menit</span></div>
+                    <div class="cd-cell"><strong id="seconds">00</strong><span>detik</span></div>
                 </div>
             </div>
         </header>
 
-        <!-- Galeri Polaroid 3 Foto -->
-        <section class="gallery-section">
-            <h2 class="section-hand">Potongan Cerita Kita 📸</h2>
-            <p class="section-note">ketuk fotonya kalau mau lihat lebih dekat ya</p>
+        <!-- Bagian 2: Galeri Foto -->
+        <section class="gallery-wrap">
+            <h2 class="section-title">Beberapa Foto Kesukaanku 📸</h2>
+            <p class="section-sub">ketuk fotonya kalau mau dilihat lebih besar</p>
 
-            <div class="polaroid-stack">
-                <figure class="polaroid tilt-left" data-caption="Setiap detik bareng kamu selalu jadi bagian terbaik di hari-hariku 🤍">
-                    <div class="washi washi-pink"></div>
+            <div class="photo-list">
+                <figure class="photo-item tilt-a" data-caption="Salah satu foto favorit aku, cantik banget sih kamu🌷">
+                    <span class="tape-piece"></span>
                     <img src="foto1.jpg" alt="Kenangan 1" loading="lazy" />
                     <figcaption>cewee cantikk akuu🌷</figcaption>
                 </figure>
 
-                <figure class="polaroid tilt-right" data-caption="Senyum dan tawa kamu di sini adalah obat paling ampuh tiap kali aku capek ✨">
-                    <div class="washi washi-blue"></div>
+                <figure class="photo-item tilt-b" data-caption="Tiap liat foto kamu, capek seharian langsung ilang ☁️">
+                    <span class="tape-piece tape-mint"></span>
                     <img src="foto2.jpg" alt="Kenangan 2" loading="lazy" />
                     <figcaption>pacarku yang gemess ☁️</figcaption>
                 </figure>
 
-                <figure class="polaroid tilt-left-sm" data-caption="Semoga kita bisa terus ngerayain ulang tahun bareng sampai tua nanti 🥂">
-                    <div class="washi washi-yellow"></div>
+                <figure class="photo-item tilt-c" data-caption="kamu selalu jadi wanita favorit akuu🧸">
+                    <span class="tape-piece tape-yellow"></span>
                     <img src="foto3.jpg" alt="Kenangan 3" loading="lazy" />
                     <figcaption>princess aku 🧸</figcaption>
                 </figure>
             </div>
         </section>
 
-        <!-- Surat Ucapan Panjang & Romantis -->
-        <section class="paper-sheet letter-sheet">
-            <div class="tape tape-corner-l"></div>
-            <div class="tape tape-corner-r"></div>
-            <h2 class="letter-heading">Surat Kecil Buat Princess Aku ✍️</h2>
-            <div class="letter-body" id="letterText">
-                <p>Hai Sayangku, cantikku, rumah paling nyamanku,</p>
+        <!-- Bagian 3: Surat Tulisan Tangan (Bahasa Santai & Tulus) -->
+        <section class="note-card letter-card">
+            <div class="tape-strip tape-left"></div>
+            <h2 class="section-title">Sedikit Cerita Buat Kamu ✍️</h2>
+            <div class="letter-copy">
+                <p>Hai Sayang,</p>
                 <p>
-                    Selamat ulang tahun yang paling indah ya! Rasanya gak cukup kalau cuma lewat tulisan buat ngungkapin betapa bersyukurnya aku karena kamu lahir ke dunia ini dan takdir mempertemukan aku sama kamu. Sejak ada kamu, hari-hari yang tadinya biasa aja berubah
-                    jadi jauh lebih hangat, penuh warna, dan selalu punya alasan buat disyukuri.
+                    Happy birthday ya! Makasih banget udah lahir ke dunia dan mau jalan bareng aku sampai hari ini. Sejak ada kamu, hari-hari aku rasanya jauh lebih seru, lebih tenang, dan selalu punya hal kecil yang bikin bersyukur.
                 </p>
                 <p>
-                    Makasih banyak ya udah jadi pasangan yang luar biasa sabar. Aku sadar aku masih jauh dari kata sempurna—kadang masih suka nyebelin, kurang peka, atau tanpa sengaja bikin mood kamu turun. Maafin aku ya sayangku, gak pernah sedikit pun terlintas niat buat
-                    bikin kamu sedih atau kecewa, karena kebahagiaan kamu selalu jadi prioritas paling utama buat aku.
+                    Makasih juga udah sabar banget ngadepin aku. Aku sadar kok kadang aku masih nyebelin, kurang peka, atau tanpa sengaja bikin mood kamu berantakan. Maafin aku ya cantikku—beneran gak pernah ada niat buat bikin kamu sedih atau kecewa.
                 </p>
                 <p>
-                    Di bertambahnya usia kamu hari ini, aku selipin doa paling tulus di setiap langkahmu: semoga kamu selalu dikasih kesehatan, dijauhkan dari segala hal yang bikin hati kamu lelah, dimudahkan semua urusan dan cita-cita yang lagi kamu perjuangin, dan semoga
-                    senyum manis kamu gak pernah pudar sedikit pun.
+                    Di umur kamu yang baru ini, doa aku simpel tapi paling serius: semoga kamu sehat terus, dilancarin semua hal yang lagi kamu kejar, dijauhin dari hal-hal yang bikin kepala kamu capek, dan semoga kamu selalu punya banyak alasan buat ketawa.
                 </p>
                 <p>
-                    Apa pun yang terjadi ke depannya, ingat ya kalau kamu gak pernah sendirian—ada aku yang bakal selalu ada di samping kamu, dengerin semua cerita kamu, dan nemenin kamu melewati hari-hari baik maupun sulit. Aku sayang banget dan cinta banget sama kamu,
-                    hari ini, besok, dan selamanya. ❤️
+                    Jangan lupa ya, kamu gak pernah sendirian. Kapan pun kamu butuh tempat cerita atau cuma pengen ditemenin diem, aku selalu ada di sini. Aku sayang banget sama kamu, hari ini dan seterusnya. ❤️
                 </p>
             </div>
-            <button type="button" class="note-switch-btn" id="extraNoteBtn">
-                Baca Pesan Rahasia Dari Hatiku 💌
+
+            <button type="button" class="ps-toggle" id="extraNoteBtn">
+                Buka catatan kecil di bawah 💌
             </button>
-            <p class="secret-ps" id="secretPs">
-                <strong>P.S. Khusus Buat Kamu 💖:</strong><br> Kalau suatu saat dunia lagi terasa berat atau kamu lagi capek sama keadaan, pulanglah ke aku ya sayang. Pelukan dan telingaku selalu terbuka lebar buat kamu kapan pun kamu butuh. Jangan ngambek
-                lama-lama kalau aku nyebelin, karena di dunia ini cuma kamu satu-satunya tempat aku pengen manja dan jatuh cinta berkali-kali. Happy birthday sekali lagi, princess aku! 😘✨
-            </p>
+            <div class="ps-box" id="secretPs">
+                <strong>Catatan tambahan:</strong><br> Kalau lagi capek sama hari-hari kamu, pulang ke aku ya. Jangan ngambek lama-lama kalau aku nyebelin, soalnya aku cuma pengen manja sama kamu aja hehe. Sekali lagi selamat ulang tahun, princess aku!
+                😘
+            </div>
         </section>
 
-        <!-- Kue Ulang Tahun Interaktif (Tiup Lilin) -->
-        <section class="paper-sheet cake-sheet">
-            <h2 class="section-hand">Make a Wish Dulu! 🕯️</h2>
-            <p class="section-note" id="wishHint">Pejamin mata sebentar, berdoa, lalu ketuk apinya buat tiup lilin</p>
+        <!-- Bagian 4: Kue & Tiup Lilin -->
+        <section class="note-card cake-card">
+            <h2 class="section-title">Tiup Lilinnya Dulu 🕯️</h2>
+            <p class="section-sub" id="wishHint">berdoa dulu dalam hati, habis itu ketuk apinya buat tiup</p>
 
             <div class="cake-box" id="cakeBox">
                 <div class="candle">
@@ -132,11 +126,71 @@
                 <div class="cake-plate"></div>
             </div>
 
-            <button type="button" class="relight-btn" id="relightBtn" hidden>Nyalain Lilin Lagi 🔥</button>
+            <button type="button" class="small-btn" id="relightBtn" hidden>Nyalain lilin lagi 🔥</button>
         </section>
 
-        <footer class="footer-note">
-            Dibuat khusus dengan sepenuh hati untuk Sayang • 14 Desember 2026
+        <!-- Bagian 5: Kartu Harapan & Janji Manis -->
+        <section class="note-card gacha-card-wrap">
+            <h2 class="section-title">Kartu Janji Manis 🎴</h2>
+            <p class="section-sub">ambil 1 kartu random berisi janji aku buat kamu di tahun baru ini</p>
+
+            <div class="promise-slip" id="gachaCard">
+                <span class="slip-tag" id="gachaBadge">Kartu #0</span>
+                <p class="slip-text" id="gachaResult">
+                    Ketuk tombol di bawah buat ambil satu kartu janji dari aku 💌
+                </p>
+            </div>
+
+            <button type="button" class="action-btn btn-butter" id="gachaBtn">Ambil Kartu 🎲</button>
+        </section>
+
+        <!-- Bagian 6: Kotak Peluk Capybara -->
+        <section class="note-card hug-card">
+            <h2 class="section-title">Peluk Virtual Capybara 🦫</h2>
+            <p class="section-sub">kalau lagi kangen atau butuh peluk, pencet aja tombolnya</p>
+
+            <div class="capy-stage" id="capyStage">
+                <svg class="capy-svg capy-left" viewBox="0 0 120 100">
+                    <rect x="18" y="34" width="76" height="50" rx="24" fill="#c68b59" stroke="#4a3728" stroke-width="2.8"/>
+                    <rect x="28" y="76" width="14" height="14" rx="6" fill="#a47148" stroke="#4a3728" stroke-width="2.4"/>
+                    <rect x="68" y="76" width="14" height="14" rx="6" fill="#a47148" stroke="#4a3728" stroke-width="2.4"/>
+                    <circle cx="66" cy="30" r="8" fill="#8d5b4c" stroke="#4a3728" stroke-width="2.4"/>
+                    <ellipse cx="88" cy="52" rx="16" ry="13" fill="#a47148" stroke="#4a3728" stroke-width="2.4"/>
+                    <circle cx="96" cy="48" r="3" fill="#3e2723"/>
+                    <path d="M90 55 Q95 60 100 55" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="72" y1="44" x2="80" y2="44" stroke="#3e2723" stroke-width="2.6" stroke-linecap="round"/>
+                    <ellipse cx="76" cy="54" rx="6" ry="3.5" fill="#f28482"/>
+                    <circle cx="52" cy="24" r="9" fill="#f6bd60" stroke="#4a3728" stroke-width="2"/>
+                    <path d="M52 15 Q57 10 61 15" fill="#84a59d" stroke="#4a3728" stroke-width="1.5"/>
+                </svg>
+
+                <span class="capy-heart">❤️</span>
+
+                <svg class="capy-svg capy-right" viewBox="0 0 120 100">
+                    <rect x="26" y="34" width="76" height="50" rx="24" fill="#d4a373" stroke="#4a3728" stroke-width="2.8"/>
+                    <rect x="38" y="76" width="14" height="14" rx="6" fill="#b07d56" stroke="#4a3728" stroke-width="2.4"/>
+                    <rect x="78" y="76" width="14" height="14" rx="6" fill="#b07d56" stroke="#4a3728" stroke-width="2.4"/>
+                    <circle cx="54" cy="30" r="8" fill="#8d5b4c" stroke="#4a3728" stroke-width="2.4"/>
+                    <ellipse cx="32" cy="52" rx="16" ry="13" fill="#b07d56" stroke="#4a3728" stroke-width="2.4"/>
+                    <circle cx="24" cy="48" r="3" fill="#3e2723"/>
+                    <path d="M20 55 Q25 60 30 55" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="40" y1="44" x2="48" y2="44" stroke="#3e2723" stroke-width="2.6" stroke-linecap="round"/>
+                    <ellipse cx="44" cy="54" rx="6" ry="3.5" fill="#f28482"/>
+                    <path d="M62 24 L55 19 L55 29 Z M62 24 L69 19 L69 29 Z" fill="#f28482" stroke="#4a3728" stroke-width="1.5"/>
+                    <circle cx="62" cy="24" r="2.5" fill="#e56b6f"/>
+                </svg>
+            </div>
+
+            <button type="button" class="action-btn btn-rose" id="virtualHugBtn">
+                Kirim Peluk Erat 🤗
+            </button>
+
+            <p class="hug-stat">Udah terkirim <strong id="hugCounter">0</strong> pelukan hari ini</p>
+            <p class="hug-note" id="hugMsg">Capybara siap nemenin kamu kapan aja 🍊</p>
+        </section>
+
+        <footer class="end-mark">
+            dibuat khusus buat Sayang • 14 Des 2026
         </footer>
     </main>
 
@@ -149,6 +203,7 @@
         </div>
     </div>
 
+    <div class="emoji-burst-layer" id="emojiBurstLayer"></div>
     <canvas id="confettiCanvas"></canvas>
     <script src="script.js"></script>
 </body>

@@ -5,34 +5,28 @@ const musicToggle = document.getElementById("musicToggle");
 const musicDisc = document.getElementById("musicDisc");
 const musicLabel = document.getElementById("musicLabel");
 
-let isPlaying = false;
-
 function playMusic() {
     bgMusic.play().then(() => {
-        isPlaying = true;
         musicDisc.classList.add("spinning");
         musicLabel.textContent = "Lagu Nyala";
     }).catch(() => {
-        isPlaying = false;
         musicDisc.classList.remove("spinning");
         musicLabel.textContent = "Putar Lagu";
     });
 }
 
-// Buka Amplop & Mulai Lagu
 openEnvelopeBtn.addEventListener("click", () => {
     envelopeScreen.classList.add("hidden");
     playMusic();
-    launchConfetti(45);
+    launchConfetti(40);
+    revealVisiblePhotos();
 });
 
-// Toggle Putar / Jeda Lagu
 musicToggle.addEventListener("click", () => {
     if (bgMusic.paused) {
         playMusic();
     } else {
         bgMusic.pause();
-        isPlaying = false;
         musicDisc.classList.remove("spinning");
         musicLabel.textContent = "Lagu Jeda";
     }
@@ -48,8 +42,8 @@ function updateCountdown() {
     const diff = targetDate - now;
 
     if (diff <= 0) {
-        cdCaption.textContent = "Hari Ini Ulang Tahun Sayang! 🎉🎂";
-        cdGrid.innerHTML = `<div style="grid-column: 1 / -1; font-family: 'Gaegu', cursive; font-size: 1.45rem; color: #e56b70; padding: 6px;">Selamat Ulang Tahun Cantikku! ❤️</div>`;
+        cdCaption.textContent = "Hari Ini Ulang Tahun Sayang! 🎉";
+        cdGrid.innerHTML = `<div style="grid-column: 1 / -1; font-family: 'Caveat', cursive; font-size: 1.65rem; color: #d96b6b; padding: 4px;">Selamat Ulang Tahun Cantikku! ❤️</div>`;
         return;
     }
 
@@ -66,24 +60,51 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// Tombol P.S. Rahasia
+// Animasi Muncul Bertahap Foto
+const photoItems = document.querySelectorAll(".photo-item");
+
+function revealVisiblePhotos() {
+    photoItems.forEach((card, idx) => {
+        setTimeout(() => {
+            card.classList.add("visible");
+        }, idx * 200);
+    });
+}
+
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 }
+    );
+    photoItems.forEach((card) => observer.observe(card));
+} else {
+    revealVisiblePhotos();
+}
+
+// Catatan Tambahan
 const extraNoteBtn = document.getElementById("extraNoteBtn");
 const secretPs = document.getElementById("secretPs");
 
 extraNoteBtn.addEventListener("click", () => {
     secretPs.classList.toggle("show");
     extraNoteBtn.textContent = secretPs.classList.contains("show") ?
-        "Tutup P.S. Rahasia 🙈" :
-        "Baca P.S. Rahasia 💌";
+        "Tutup catatan kecil 🙈" :
+        "Buka catatan kecil di bawah 💌";
 });
 
-// Lightbox Foto Polaroid
+// Lightbox Foto
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lbImg");
 const lbCaption = document.getElementById("lbCaption");
 const lbClose = document.getElementById("lbClose");
 
-document.querySelectorAll(".polaroid").forEach((card) => {
+photoItems.forEach((card) => {
     card.addEventListener("click", () => {
         const img = card.querySelector("img");
         lbImg.src = img.src;
@@ -97,7 +118,7 @@ lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) lightbox.classList.remove("open");
 });
 
-// Interaksi Tiup Lilin Kue
+// Tiup Lilin
 const cakeBox = document.getElementById("cakeBox");
 const candleFlame = document.getElementById("candleFlame");
 const wishHint = document.getElementById("wishHint");
@@ -106,19 +127,106 @@ const relightBtn = document.getElementById("relightBtn");
 cakeBox.addEventListener("click", () => {
     if (!candleFlame.classList.contains("out")) {
         candleFlame.classList.add("out");
-        wishHint.textContent = "Yeay! Semoga semua doa & harapanmu terkabul ya Sayang 🎉✨";
+        wishHint.textContent = "Yeay! Semoga semua doa kamu terkabul ya Sayang 🎉";
         relightBtn.hidden = false;
-        launchConfetti(70);
+        launchConfetti(60);
     }
 });
 
 relightBtn.addEventListener("click", () => {
     candleFlame.classList.remove("out");
-    wishHint.textContent = "Pejamin mata sebentar, berdoa, lalu ketuk apinya buat tiup lilin";
+    wishHint.textContent = "berdoa dulu dalam hati, habis itu ketuk apinya buat tiup";
     relightBtn.hidden = true;
 });
 
-// Konfeti Kertas Pastel
+// Kartu Janji Manis
+const promises = [
+    "Di tahun baru ini, aku janji bakal selalu dengerin semua cerita kamu tanpa nyela 🤗",
+    "Aku bakal belajar lebih peka dan ngurangin sifat nyebelin aku biar kamu senyum terus 🥰",
+    "Kapan pun kamu lagi capek atau bad mood, aku siap beliin makanan kesukaan kamu 🍰",
+    "Kita bakal jalan ke lebih banyak tempat seru dan nambah foto bareng lagi 📸",
+    "Aku bakal selalu dukung apa pun yang lagi kamu perjuangin, gak bakal ninggalin kamu sendirian ❤️",
+    "Kalau kamu lagi ngambek, aku janji bakal sabar ngebujuk princess aku sampai ketawa lagi 😘"
+];
+
+let lastPromiseIdx = -1;
+const gachaCard = document.getElementById("gachaCard");
+const gachaBadge = document.getElementById("gachaBadge");
+const gachaResult = document.getElementById("gachaResult");
+const gachaBtn = document.getElementById("gachaBtn");
+
+gachaBtn.addEventListener("click", () => {
+    let idx;
+    do {
+        idx = Math.floor(Math.random() * promises.length);
+    } while (idx === lastPromiseIdx && promises.length > 1);
+    lastPromiseIdx = idx;
+
+    gachaCard.classList.remove("pop");
+    void gachaCard.offsetWidth;
+    gachaCard.classList.add("pop");
+
+    gachaBadge.textContent = `Kartu #${idx + 1}`;
+    gachaResult.textContent = promises[idx];
+});
+
+// Peluk Virtual Capybara
+const virtualHugBtn = document.getElementById("virtualHugBtn");
+const hugCounterEl = document.getElementById("hugCounter");
+const hugMsgEl = document.getElementById("hugMsg");
+const capyStage = document.getElementById("capyStage");
+const emojiBurstLayer = document.getElementById("emojiBurstLayer");
+
+let hugCount = 0;
+let capyTimeout = null;
+const hugNotes = [
+    "Peluk hangat terkirim! Jangan capek-capek ya cantikku 🦫",
+    "Puk-puk sayang, semoga hari ini hati kamu selalu adem 🤗",
+    "Capybara aja santai, kamu juga jangan stres lama-lama ya 🍊",
+    "Peluk erat banget buat princess aku yang paling sabar ❤️",
+    "Nanti kalau ketemu langsung aku peluk beneran ya 😘"
+];
+
+function spawnEmojiBurst(originX, originY) {
+    const icons = ["🦫", "❤️", "🤗", "🍊", "✨"];
+    for (let i = 0; i < 14; i++) {
+        const el = document.createElement("span");
+        el.className = "burst-emoji";
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${originX}px`;
+        el.style.top = `${originY}px`;
+
+        const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.4;
+        const distance = 80 + Math.random() * 110;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 40;
+        const rot = (Math.random() - 0.5) * 60;
+
+        el.style.setProperty("--tx", `${tx}px`);
+        el.style.setProperty("--ty", `${ty}px`);
+        el.style.setProperty("--rot", `${rot}deg`);
+
+        emojiBurstLayer.appendChild(el);
+        setTimeout(() => el.remove(), 1250);
+    }
+}
+
+virtualHugBtn.addEventListener("click", () => {
+    hugCount += 1;
+    hugCounterEl.textContent = hugCount;
+    hugMsgEl.textContent = hugNotes[hugCount % hugNotes.length];
+
+    capyStage.classList.add("cuddle");
+    clearTimeout(capyTimeout);
+    capyTimeout = setTimeout(() => {
+        capyStage.classList.remove("cuddle");
+    }, 1400);
+
+    const rect = virtualHugBtn.getBoundingClientRect();
+    spawnEmojiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+});
+
+// Konfeti Kertas
 const canvas = document.getElementById("confettiCanvas");
 const ctx = canvas.getContext("2d");
 let confettis = [];
@@ -130,20 +238,20 @@ function resizeCanvas() {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
-const palette = ["#e56b70", "#ffb5a7", "#fcd5ce", "#ffd166", "#a8dadc", "#cdb4db"];
+const palette = ["#d96b6b", "#e8a598", "#f7e6b5", "#a8c6b8", "#d4a373"];
 
-function launchConfetti(amount = 50) {
+function launchConfetti(amount = 45) {
     for (let i = 0; i < amount; i++) {
         confettis.push({
             x: Math.random() * canvas.width,
             y: -15 - Math.random() * 120,
-            w: 7 + Math.random() * 6,
-            h: 4 + Math.random() * 5,
+            w: 7 + Math.random() * 5,
+            h: 4 + Math.random() * 4,
             color: palette[Math.floor(Math.random() * palette.length)],
-            vx: (Math.random() - 0.5) * 2.5,
-            vy: 2 + Math.random() * 3.2,
+            vx: (Math.random() - 0.5) * 2.2,
+            vy: 2 + Math.random() * 3,
             rot: Math.random() * Math.PI * 2,
-            vRot: (Math.random() - 0.5) * 0.12
+            vRot: (Math.random() - 0.5) * 0.1
         });
     }
 }

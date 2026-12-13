@@ -1,14 +1,15 @@
 :root {
-    --bg-cream: #fdf8f2;
+    --bg-grid: #faf5ee;
+    --grid-line: #eadfd3;
     --paper: #fffdf9;
-    --ink: #4a3b32;
-    --ink-soft: #7d6b61;
-    --rose: #e56b70;
-    --rose-soft: #fde2e4;
-    --peach: #fad2e1;
-    --butter: #fff1c9;
-    --sky: #d8e2dc;
-    --border-sketch: #e6d7c8;
+    --ink: #3d312a;
+    --ink-muted: #75655b;
+    --border: #d9c8b8;
+    --rose: #d96b6b;
+    --rose-tint: #f9e4e4;
+    --butter: #f7e6b5;
+    --mint: #dce8e2;
+    --tape: rgba(235, 206, 175, 0.72);
 }
 
 * {
@@ -18,31 +19,35 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+
+/* Latar Buku Catatan Grid Hangat + Motif Stiker Organik */
+
 body {
-    background-color: var(--bg-cream);
-    background-image: radial-gradient(#e5d4c5 1px, transparent 1px), linear-gradient(to bottom, transparent 27px, rgba(229, 212, 197, 0.35) 28px);
-    background-size: 24px 24px, 100% 28px;
+    background-color: var(--bg-grid);
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 26px 26px;
     color: var(--ink);
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     min-height: 100dvh;
     overflow-x: hidden;
     padding-bottom: 48px;
 }
 
 
-/* Amplop Pembuka */
+/* Amplop Pembuka Gaya Surat Kertas */
 
 .envelope-screen {
     position: fixed;
     inset: 0;
-    background: rgba(253, 248, 242, 0.96);
-    backdrop-filter: blur(6px);
+    background-color: #f6efe6;
+    background-image: linear-gradient(to right, #e8dccf 1px, transparent 1px), linear-gradient(to bottom, #e8dccf 1px, transparent 1px);
+    background-size: 26px 26px;
     z-index: 50;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
-    transition: opacity 0.6s ease, visibility 0.6s ease;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
 }
 
 .envelope-screen.hidden {
@@ -55,60 +60,54 @@ body {
     position: relative;
     width: 100%;
     max-width: 330px;
-    background: #fff9f2;
-    border: 2.5px dashed #d8b4a0;
-    border-radius: 22px;
-    padding: 46px 24px 30px;
+    background: var(--paper);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 42px 24px 28px;
     text-align: center;
-    box-shadow: 0 14px 30px rgba(74, 59, 50, 0.1);
+    box-shadow: 5px 5px 0px #dfd1c3;
     cursor: pointer;
-    transition: transform 0.25s ease;
+    transform: rotate(-1.2deg);
+    transition: transform 0.2s ease;
 }
 
 .envelope-card:active {
-    transform: scale(0.97);
+    transform: scale(0.97) rotate(0deg);
 }
 
-.stamp {
+.postmark {
     position: absolute;
     top: 14px;
-    right: 16px;
-    border: 2px dotted var(--rose);
+    right: 14px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 0.9rem;
     color: var(--rose);
-    font-family: 'Gaegu', cursive;
-    font-size: 0.95rem;
-    line-height: 1.05;
-    padding: 5px 8px;
-    transform: rotate(7deg);
-    background: #fff;
+    border: 1.5px solid var(--rose);
+    padding: 2px 8px;
+    border-radius: 4px;
+    transform: rotate(5deg);
 }
 
-.wax-seal {
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 14px;
-    background: var(--rose);
-    color: #fff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    box-shadow: 0 6px 14px rgba(229, 107, 112, 0.35);
-    animation: gentlePulse 1.8s infinite;
-}
-
-.env-label {
+.env-to {
     font-family: 'Patrick Hand', cursive;
     font-size: 1.15rem;
-    color: var(--ink-soft);
+    color: var(--ink-muted);
 }
 
 .env-name {
-    font-family: 'Gaegu', cursive;
-    font-size: 2.5rem;
-    color: var(--rose);
-    margin: 2px 0 14px;
+    font-family: 'Caveat', cursive;
+    font-size: 2.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+    margin: 4px 0 8px;
+}
+
+.env-sub {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
 }
 
 .env-tap {
@@ -116,14 +115,14 @@ body {
     background: var(--butter);
     color: var(--ink);
     font-family: 'Patrick Hand', cursive;
-    font-size: 1rem;
+    font-size: 1.02rem;
     padding: 6px 16px;
-    border-radius: 99px;
-    border: 1.5px solid #e7cf8b;
+    border-radius: 8px;
+    border: 1.5px solid #d8c28a;
 }
 
 
-/* Tombol Musik Mengambang */
+/* Tombol Musik */
 
 .music-btn {
     position: fixed;
@@ -131,34 +130,33 @@ body {
     right: 14px;
     z-index: 30;
     background: var(--paper);
-    border: 2px solid var(--border-sketch);
-    border-radius: 99px;
-    padding: 6px 13px 6px 9px;
+    border: 1.8px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 12px;
     display: flex;
     align-items: center;
     gap: 6px;
     font-family: 'Patrick Hand', cursive;
-    font-size: 0.98rem;
+    font-size: 1rem;
     color: var(--ink);
-    box-shadow: 0 4px 12px rgba(74, 59, 50, 0.08);
+    box-shadow: 2px 3px 0px #dfd1c3;
     cursor: pointer;
 }
 
 .disc {
     display: inline-block;
-    font-size: 1.1rem;
 }
 
 .disc.spinning {
-    animation: spin 3.5s linear infinite;
+    animation: wiggleDisc 1.2s ease-in-out infinite alternate;
 }
 
 
-/* Layout Jurnal Utama */
+/* Kontainer Buku Catatan */
 
-.scrapbook {
+.notebook {
     width: 100%;
-    max-width: 440px;
+    max-width: 430px;
     margin: 0 auto;
     padding: 58px 18px 20px;
     display: flex;
@@ -166,229 +164,230 @@ body {
     gap: 28px;
 }
 
-.paper-sheet {
+.note-card {
     position: relative;
     background: var(--paper);
-    border: 2px solid var(--border-sketch);
-    border-radius: 20px;
-    padding: 26px 20px 22px;
-    box-shadow: 4px 6px 0px rgba(216, 195, 178, 0.45);
+    border: 1.8px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px 22px;
+    box-shadow: 4px 5px 0px #e2d4c5;
 }
 
 
-/* Washi Tape */
+/* Selotip Kertas */
 
-.tape {
+.tape-strip {
     position: absolute;
     height: 22px;
-    background: rgba(250, 210, 225, 0.75);
-    border-left: 1px dashed rgba(255, 255, 255, 0.7);
-    border-right: 1px dashed rgba(255, 255, 255, 0.7);
+    background: var(--tape);
+    border-left: 1px dashed rgba(120, 100, 80, 0.35);
+    border-right: 1px dashed rgba(120, 100, 80, 0.35);
 }
 
-.tape-top {
-    width: 105px;
+.tape-center {
+    width: 96px;
     top: -11px;
     left: 50%;
-    transform: translateX(-50%) rotate(-2deg);
+    transform: translateX(-50%) rotate(-1.5deg);
 }
 
-.tape-corner-l {
-    width: 72px;
-    top: -8px;
-    left: -14px;
-    background: rgba(216, 226, 220, 0.85);
-    transform: rotate(-32deg);
+.tape-left {
+    width: 82px;
+    top: -10px;
+    left: 22px;
+    background: rgba(220, 232, 226, 0.85);
+    transform: rotate(-4deg);
 }
 
-.tape-corner-r {
-    width: 72px;
-    top: -8px;
-    right: -14px;
-    background: rgba(255, 241, 201, 0.9);
-    transform: rotate(32deg);
-}
 
-.hero-sheet {
+/* Cover */
+
+.cover-card {
     text-align: center;
 }
 
-.date-tag {
+.mini-label {
     display: inline-block;
-    background: var(--rose-soft);
+    font-family: 'Patrick Hand', cursive;
+    font-size: 0.98rem;
     color: var(--rose);
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 99px;
-    margin-bottom: 10px;
+    background: var(--rose-tint);
+    padding: 2px 12px;
+    border-radius: 6px;
+    margin-bottom: 8px;
 }
 
-.main-title {
-    font-family: 'Gaegu', cursive;
-    font-size: 2.55rem;
-    line-height: 1.05;
+.hand-title {
+    font-family: 'Caveat', cursive;
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.02;
     color: var(--ink);
     margin-bottom: 10px;
 }
 
-.subtitle {
+.intro-copy {
     font-size: 0.92rem;
     line-height: 1.55;
-    color: var(--ink-soft);
+    color: var(--ink-muted);
     margin-bottom: 18px;
 }
 
 
 /* Countdown */
 
-.countdown-box {
-    background: #fdf6ec;
-    border: 1.5px dashed #dec6b0;
-    border-radius: 16px;
-    padding: 12px 10px;
+.cd-strip {
+    background: #faf5ee;
+    border: 1.5px dashed var(--border);
+    border-radius: 10px;
+    padding: 10px;
 }
 
-.cd-caption {
+.cd-label {
     font-family: 'Patrick Hand', cursive;
     font-size: 1rem;
-    color: var(--rose);
+    color: var(--ink-muted);
     margin-bottom: 8px;
 }
 
-.cd-grid {
+.cd-row {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    gap: 7px;
 }
 
-.cd-item {
+.cd-cell {
     background: #fff;
-    border: 1.5px solid var(--border-sketch);
-    border-radius: 12px;
-    padding: 8px 4px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 4px;
 }
 
-.cd-item span {
+.cd-cell strong {
     display: block;
-    font-family: 'Gaegu', cursive;
-    font-size: 1.55rem;
-    font-weight: 700;
-    color: var(--ink);
+    font-family: 'Caveat', cursive;
+    font-size: 1.65rem;
     line-height: 1;
+    color: var(--rose);
 }
 
-.cd-item small {
-    font-size: 0.7rem;
-    color: var(--ink-soft);
-    font-weight: 600;
+.cd-cell span {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
 }
 
 
-/* Galeri Polaroid */
+/* Galeri Foto Polaroid (Utuh Tanpa Crop + Animasi Goyang) */
 
-.gallery-section {
+.gallery-wrap {
     text-align: center;
 }
 
-.section-hand {
-    font-family: 'Gaegu', cursive;
-    font-size: 1.95rem;
+.section-title {
+    font-family: 'Caveat', cursive;
+    font-size: 2.15rem;
+    font-weight: 700;
     color: var(--ink);
+    line-height: 1.1;
 }
 
-.section-note {
+.section-sub {
     font-family: 'Patrick Hand', cursive;
-    font-size: 1rem;
-    color: var(--ink-soft);
-    margin-bottom: 18px;
+    font-size: 1.02rem;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
 }
 
-.polaroid-stack {
+.photo-list {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 24px;
     align-items: center;
 }
 
-.polaroid {
+.photo-item {
     position: relative;
     width: 88%;
     max-width: 310px;
     background: #fff;
-    padding: 12px 12px 16px;
-    border: 1.5px solid #eadcd0;
+    padding: 12px 12px 14px;
+    border: 1.8px solid var(--border);
     border-radius: 6px;
-    box-shadow: 0 8px 18px rgba(74, 59, 50, 0.09);
+    box-shadow: 3px 5px 0px #dfd1c3;
     cursor: pointer;
-    transition: transform 0.25s ease;
+    transform-origin: top center;
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.25s ease;
 }
 
-.polaroid:active {
-    transform: scale(0.98) rotate(0deg);
+.photo-item.visible {
+    opacity: 1;
 }
 
-.tilt-left {
-    transform: rotate(-2.2deg);
+.photo-item.visible.tilt-a {
+    animation: fadeSlide 0.65s ease forwards, swayA 4.2s ease-in-out 0.65s infinite alternate;
 }
 
-.tilt-right {
-    transform: rotate(2.4deg);
+.photo-item.visible.tilt-b {
+    animation: fadeSlide 0.65s ease forwards, swayB 4.6s ease-in-out 0.65s infinite alternate;
 }
 
-.tilt-left-sm {
-    transform: rotate(-1.5deg);
+.photo-item.visible.tilt-c {
+    animation: fadeSlide 0.65s ease forwards, swayC 4s ease-in-out 0.65s infinite alternate;
 }
 
-.polaroid img {
+.photo-item:active {
+    animation-play-state: paused;
+    transform: scale(1.02) rotate(0deg) !important;
+}
+
+.photo-item img {
     width: 100%;
-    aspect-ratio: 4 / 4.2;
-    object-fit: cover;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
     border-radius: 3px;
     display: block;
-    background: #f5ebe0;
+    background: #faf5ee;
 }
 
-.polaroid figcaption {
+.photo-item figcaption {
     margin-top: 10px;
     font-family: 'Patrick Hand', cursive;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     color: var(--ink);
 }
 
-.washi {
+.tape-piece {
     position: absolute;
     top: -10px;
     left: 50%;
-    transform: translateX(-50%);
-    width: 84px;
-    height: 20px;
-    opacity: 0.85;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 78px;
+    height: 19px;
+    background: rgba(249, 228, 228, 0.9);
+    border-left: 1px dashed rgba(150, 120, 120, 0.35);
+    border-right: 1px dashed rgba(150, 120, 120, 0.35);
 }
 
-.washi-pink {
-    background: #ffccd5;
+.tape-mint {
+    background: rgba(220, 232, 226, 0.92);
+    transform: translateX(-50%) rotate(2deg);
 }
 
-.washi-blue {
-    background: #cfe1e8;
-}
-
-.washi-yellow {
-    background: #fff0b3;
+.tape-yellow {
+    background: rgba(247, 230, 181, 0.92);
+    transform: translateX(-50%) rotate(-1.5deg);
 }
 
 
-/* Surat Ucapan */
+/* Surat */
 
-.letter-heading {
-    font-family: 'Gaegu', cursive;
-    font-size: 1.85rem;
-    color: var(--rose);
+.letter-card .section-title {
     margin-bottom: 10px;
 }
 
-.letter-body {
+.letter-copy {
     font-family: 'Patrick Hand', cursive;
     font-size: 1.18rem;
     line-height: 1.55;
@@ -398,40 +397,42 @@ body {
     gap: 10px;
 }
 
-.note-switch-btn {
+.ps-toggle {
     margin-top: 14px;
-    background: var(--rose-soft);
+    width: 100%;
+    background: var(--rose-tint);
     color: var(--rose);
     border: 1.5px dashed var(--rose);
-    border-radius: 12px;
-    padding: 9px 14px;
+    border-radius: 8px;
+    padding: 8px 12px;
     font-family: 'Patrick Hand', cursive;
     font-size: 1.05rem;
     cursor: pointer;
-    width: 100%;
 }
 
-.secret-ps {
+.ps-box {
     display: none;
-    margin-top: 12px;
-    background: var(--butter);
-    border-radius: 12px;
+    margin-top: 10px;
+    background: #fbf3d5;
+    border: 1.5px solid #dfd09f;
+    border-radius: 8px;
     padding: 10px 12px;
     font-family: 'Patrick Hand', cursive;
     font-size: 1.08rem;
-    color: var(--ink);
     line-height: 1.45;
+    color: var(--ink);
 }
 
-.secret-ps.show {
+.ps-box.show {
     display: block;
-    animation: fadeIn 0.35s ease;
 }
 
 
-/* Kue Ulang Tahun & Tiup Lilin */
+/* Kue & Lilin */
 
-.cake-sheet {
+.cake-card,
+.gacha-card-wrap,
+.hug-card {
     text-align: center;
 }
 
@@ -439,7 +440,7 @@ body {
     position: relative;
     width: 160px;
     height: 145px;
-    margin: 12px auto 6px;
+    margin: 10px auto 6px;
     cursor: pointer;
 }
 
@@ -450,9 +451,9 @@ body {
     transform: translateX(-50%);
     width: 12px;
     height: 32px;
-    background: repeating-linear-gradient(45deg, #fff, #fff 4px, #ff8fa3 4px, #ff8fa3 8px);
-    border-radius: 4px;
-    border: 1.5px solid #d4a373;
+    background: repeating-linear-gradient(45deg, #fff, #fff 4px, #e5989b 4px, #e5989b 8px);
+    border-radius: 3px;
+    border: 1.5px solid #8d6e63;
 }
 
 .flame {
@@ -462,11 +463,10 @@ body {
     transform: translateX(-50%);
     width: 15px;
     height: 22px;
-    background: radial-gradient(circle at 50% 70%, #fff3b0, #ff9f1c 65%, #ff5400);
+    background: radial-gradient(circle at 50% 70%, #fff3b0, #f77f00 65%, #d62828);
     border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-    box-shadow: 0 0 14px #ffb703;
     animation: flicker 0.35s infinite alternate;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .flame.out {
@@ -480,9 +480,9 @@ body {
     left: 25px;
     width: 110px;
     height: 28px;
-    background: #ffccd5;
-    border: 2px solid #c98a7c;
-    border-radius: 12px 12px 4px 4px;
+    background: #f4acb7;
+    border: 2px solid #8d6e63;
+    border-radius: 10px 10px 3px 3px;
 }
 
 .cake-cream {
@@ -492,8 +492,8 @@ body {
     width: 120px;
     height: 12px;
     background: #fffdf9;
-    border-left: 2px solid #c98a7c;
-    border-right: 2px solid #c98a7c;
+    border-left: 2px solid #8d6e63;
+    border-right: 2px solid #8d6e63;
 }
 
 .cake-base {
@@ -502,9 +502,9 @@ body {
     left: 18px;
     width: 124px;
     height: 36px;
-    background: #f4a261;
-    border: 2px solid #c98a7c;
-    border-radius: 4px 4px 12px 12px;
+    background: #e09f67;
+    border: 2px solid #8d6e63;
+    border-radius: 3px 3px 10px 10px;
 }
 
 .cake-plate {
@@ -514,27 +514,179 @@ body {
     width: 148px;
     height: 10px;
     background: #e9ecef;
-    border: 1.5px solid #adb5bd;
+    border: 1.5px solid #8d6e63;
     border-radius: 99px;
 }
 
-.relight-btn {
+.small-btn {
     margin-top: 8px;
     background: #fff;
-    border: 1.5px solid var(--border-sketch);
-    border-radius: 99px;
-    padding: 6px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 14px;
     font-family: 'Patrick Hand', cursive;
-    font-size: 0.98rem;
+    font-size: 1rem;
     color: var(--ink);
     cursor: pointer;
 }
 
-.footer-note {
+
+/* Kartu Janji Manis */
+
+.promise-slip {
+    background: #faf5ee;
+    border: 1.5px dashed var(--border);
+    border-radius: 10px;
+    padding: 14px 12px;
+    margin-bottom: 14px;
+    transition: transform 0.2s ease;
+}
+
+.promise-slip.pop {
+    transform: scale(1.02);
+}
+
+.slip-tag {
+    display: inline-block;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    background: var(--butter);
+    padding: 1px 10px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+}
+
+.slip-text {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.15rem;
+    line-height: 1.45;
+    color: var(--ink);
+    min-height: 3.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Tombol Aksi Gaya Kertas */
+
+.action-btn {
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.action-btn:active {
+    transform: scale(0.96);
+}
+
+.btn-butter {
+    background: var(--butter);
+    color: var(--ink);
+    border: 1.8px solid #d5be82;
+    box-shadow: 2px 3px 0px #dfd1c3;
+}
+
+.btn-rose {
+    width: 100%;
+    background: var(--rose);
+    color: #fff;
+    border: 1.8px solid #b85252;
+    box-shadow: 2px 3px 0px #dfd1c3;
+    margin-bottom: 10px;
+}
+
+
+/* Capybara Stage */
+
+.capy-stage {
+    height: 94px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.capy-svg {
+    width: 102px;
+    height: 86px;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.capy-heart {
+    font-size: 1.35rem;
+    margin: 0 -6px;
+    z-index: 2;
+    transition: transform 0.3s ease;
+}
+
+.capy-stage.cuddle .capy-left {
+    transform: translateX(16px) rotate(6deg) scale(1.05);
+}
+
+.capy-stage.cuddle .capy-right {
+    transform: translateX(-16px) rotate(-6deg) scale(1.05);
+}
+
+.capy-stage.cuddle .capy-heart {
+    transform: translateY(-16px) scale(1.35);
+}
+
+.hug-stat {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.08rem;
+    color: var(--ink);
+}
+
+.hug-stat strong {
+    color: var(--rose);
+}
+
+.hug-note {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 0.98rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+}
+
+.end-mark {
     text-align: center;
     font-family: 'Patrick Hand', cursive;
     font-size: 1rem;
-    color: var(--ink-soft);
+    color: var(--ink-muted);
+}
+
+
+/* Ledakan Emoji */
+
+.emoji-burst-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 55;
+    overflow: hidden;
+}
+
+.burst-emoji {
+    position: absolute;
+    font-size: 1.55rem;
+    user-select: none;
+    animation: flyEmoji 1.2s ease-out forwards;
+}
+
+@keyframes flyEmoji {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot));
+    }
 }
 
 
@@ -543,7 +695,7 @@ body {
 .lightbox {
     position: fixed;
     inset: 0;
-    background: rgba(58, 46, 40, 0.78);
+    background: rgba(45, 36, 30, 0.8);
     z-index: 60;
     display: none;
     align-items: center;
@@ -557,8 +709,8 @@ body {
 
 .lightbox-card {
     background: #fff;
-    padding: 14px 14px 18px;
-    border-radius: 12px;
+    padding: 12px 12px 16px;
+    border-radius: 10px;
     max-width: 340px;
     width: 100%;
     text-align: center;
@@ -566,15 +718,16 @@ body {
 
 .lightbox-card img {
     width: 100%;
+    height: auto;
+    max-height: 65dvh;
+    object-fit: contain;
     border-radius: 6px;
-    max-height: 62dvh;
-    object-fit: cover;
 }
 
 .lightbox-card p {
     font-family: 'Patrick Hand', cursive;
-    font-size: 1.2rem;
-    margin: 12px 0;
+    font-size: 1.18rem;
+    margin: 10px 0;
     color: var(--ink);
 }
 
@@ -582,8 +735,8 @@ body {
     background: var(--rose);
     color: #fff;
     border: none;
-    border-radius: 99px;
-    padding: 7px 22px;
+    border-radius: 8px;
+    padding: 6px 20px;
     font-family: 'Patrick Hand', cursive;
     font-size: 1.05rem;
     cursor: pointer;
@@ -596,19 +749,53 @@ body {
     z-index: 45;
 }
 
-@keyframes gentlePulse {
-    0%,
-    100% {
-        transform: scale(1);
+
+/* Keyframes */
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
     }
-    50% {
-        transform: scale(1.08);
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
+@keyframes swayA {
+    0% {
+        transform: rotate(-2deg);
+    }
+    100% {
+        transform: rotate(-0.5deg) translateY(-4px);
+    }
+}
+
+@keyframes swayB {
+    0% {
+        transform: rotate(2deg);
+    }
+    100% {
+        transform: rotate(0.5deg) translateY(-4px);
+    }
+}
+
+@keyframes swayC {
+    0% {
+        transform: rotate(-1.5deg);
+    }
+    100% {
+        transform: rotate(0.8deg) translateY(-4px);
+    }
+}
+
+@keyframes wiggleDisc {
+    0% {
+        transform: rotate(-10deg);
+    }
+    100% {
+        transform: rotate(10deg);
     }
 }
 
@@ -618,16 +805,5 @@ body {
     }
     100% {
         transform: translateX(-50%) rotate(3deg) scale(1.05);
-    }
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-4px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
     }
 }
