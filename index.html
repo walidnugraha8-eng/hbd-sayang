@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selamat Ulang Tahun, Sayang 🎂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Musik Latar -->
+    <audio id="bgMusic" src="lagu.mp3" loop preload="auto"></audio>
+
+    <!-- Layar Amplop Pembuka -->
+    <div class="envelope-screen" id="envelopeScreen">
+        <div class="envelope-card" id="openEnvelopeBtn">
+            <div class="stamp">14 DEC<br>2026</div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">❤️</div>
+            <p class="env-label">Ada surat spesial dari hatiku buat</p>
+            <h1 class="env-name">Sayang ✨</h1>
+            <span class="env-tap">ketuk amplopnya buat buka</span>
+        </div>
+    </div>
+
+    <!-- Tombol Musik Mengambang -->
+    <button type="button" class="music-btn" id="musicToggle" aria-label="Kontrol Lagu">
+        <span class="disc" id="musicDisc">💿</span>
+        <span id="musicLabel">Lagu Nyala</span>
+    </button>
+
+    <!-- Konten Utama Jurnal -->
+    <main class="scrapbook" id="mainContent">
+
+        <!-- Header Tanggal & Judul -->
+        <header class="paper-sheet hero-sheet">
+            <div class="tape tape-top"></div>
+            <span class="date-tag">Edisi Spesial • 14 Desember 2026</span>
+            <h1 class="main-title">Happy Birthday,<br>Sayangku! 🧸🎂</h1>
+            <p class="subtitle">
+                Hari ini adalah hari lahirnya perempuan paling cantik, paling sabar, dan paling berarti yang selalu jadi alasan aku tersenyum setiap hari.
+            </p>
+
+            <!-- Kotak Hitung Mundur -->
+            <div class="countdown-box" id="countdownBox">
+                <p class="cd-caption" id="cdCaption">Menuju 14 Desember 2026:</p>
+                <div class="cd-grid" id="cdGrid">
+                    <div class="cd-item"><span id="days">00</span><small>Hari</small></div>
+                    <div class="cd-item"><span id="hours">00</span><small>Jam</small></div>
+                    <div class="cd-item"><span id="minutes">00</span><small>Menit</small></div>
+                    <div class="cd-item"><span id="seconds">00</span><small>Detik</small></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Galeri Polaroid 3 Foto -->
+        <section class="gallery-section">
+            <h2 class="section-hand">Potongan Cerita Kita 📸</h2>
+            <p class="section-note">ketuk fotonya kalau mau lihat lebih dekat ya</p>
+
+            <div class="polaroid-stack">
+                <figure class="polaroid tilt-left" data-caption="Setiap detik bareng kamu selalu jadi bagian terbaik di hari-hariku 🤍">
+                    <div class="washi washi-pink"></div>
+                    <img src="foto1.jpg" alt="Kenangan 1" loading="lazy" />
+                    <figcaption>cewee cantikk akuu🌷</figcaption>
+                </figure>
+
+                <figure class="polaroid tilt-right" data-caption="Senyum dan tawa kamu di sini adalah obat paling ampuh tiap kali aku capek ✨">
+                    <div class="washi washi-blue"></div>
+                    <img src="foto2.jpg" alt="Kenangan 2" loading="lazy" />
+                    <figcaption>pacarku yang gemess ☁️</figcaption>
+                </figure>
+
+                <figure class="polaroid tilt-left-sm" data-caption="Semoga kita bisa terus ngerayain ulang tahun bareng sampai tua nanti 🥂">
+                    <div class="washi washi-yellow"></div>
+                    <img src="foto3.jpg" alt="Kenangan 3" loading="lazy" />
+                    <figcaption>princess aku 🧸</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Surat Ucapan Panjang & Romantis -->
+        <section class="paper-sheet letter-sheet">
+            <div class="tape tape-corner-l"></div>
+            <div class="tape tape-corner-r"></div>
+            <h2 class="letter-heading">Surat Kecil Buat Princess Aku ✍️</h2>
+            <div class="letter-body" id="letterText">
+                <p>Hai Sayangku, cantikku, rumah paling nyamanku,</p>
+                <p>
+                    Selamat ulang tahun yang paling indah ya! Rasanya gak cukup kalau cuma lewat tulisan buat ngungkapin betapa bersyukurnya aku karena kamu lahir ke dunia ini dan takdir mempertemukan aku sama kamu. Sejak ada kamu, hari-hari yang tadinya biasa aja berubah
+                    jadi jauh lebih hangat, penuh warna, dan selalu punya alasan buat disyukuri.
+                </p>
+                <p>
+                    Makasih banyak ya udah jadi pasangan yang luar biasa sabar. Aku sadar aku masih jauh dari kata sempurna—kadang masih suka nyebelin, kurang peka, atau tanpa sengaja bikin mood kamu turun. Maafin aku ya sayangku, gak pernah sedikit pun terlintas niat buat
+                    bikin kamu sedih atau kecewa, karena kebahagiaan kamu selalu jadi prioritas paling utama buat aku.
+                </p>
+                <p>
+                    Di bertambahnya usia kamu hari ini, aku selipin doa paling tulus di setiap langkahmu: semoga kamu selalu dikasih kesehatan, dijauhkan dari segala hal yang bikin hati kamu lelah, dimudahkan semua urusan dan cita-cita yang lagi kamu perjuangin, dan semoga
+                    senyum manis kamu gak pernah pudar sedikit pun.
+                </p>
+                <p>
+                    Apa pun yang terjadi ke depannya, ingat ya kalau kamu gak pernah sendirian—ada aku yang bakal selalu ada di samping kamu, dengerin semua cerita kamu, dan nemenin kamu melewati hari-hari baik maupun sulit. Aku sayang banget dan cinta banget sama kamu,
+                    hari ini, besok, dan selamanya. ❤️
+                </p>
+            </div>
+            <button type="button" class="note-switch-btn" id="extraNoteBtn">
+                Baca Pesan Rahasia Dari Hatiku 💌
+            </button>
+            <p class="secret-ps" id="secretPs">
+                <strong>P.S. Khusus Buat Kamu 💖:</strong><br> Kalau suatu saat dunia lagi terasa berat atau kamu lagi capek sama keadaan, pulanglah ke aku ya sayang. Pelukan dan telingaku selalu terbuka lebar buat kamu kapan pun kamu butuh. Jangan ngambek
+                lama-lama kalau aku nyebelin, karena di dunia ini cuma kamu satu-satunya tempat aku pengen manja dan jatuh cinta berkali-kali. Happy birthday sekali lagi, princess aku! 😘✨
+            </p>
+        </section>
+
+        <!-- Kue Ulang Tahun Interaktif (Tiup Lilin) -->
+        <section class="paper-sheet cake-sheet">
+            <h2 class="section-hand">Make a Wish Dulu! 🕯️</h2>
+            <p class="section-note" id="wishHint">Pejamin mata sebentar, berdoa, lalu ketuk apinya buat tiup lilin</p>
+
+            <div class="cake-box" id="cakeBox">
+                <div class="candle">
+                    <div class="flame" id="candleFlame"></div>
+                </div>
+                <div class="cake-top"></div>
+                <div class="cake-cream"></div>
+                <div class="cake-base"></div>
+                <div class="cake-plate"></div>
+            </div>
+
+            <button type="button" class="relight-btn" id="relightBtn" hidden>Nyalain Lilin Lagi 🔥</button>
+        </section>
+
+        <footer class="footer-note">
+            Dibuat khusus dengan sepenuh hati untuk Sayang • 14 Desember 2026
+        </footer>
+    </main>
+
+    <!-- Lightbox Lihat Foto -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-card">
+            <img id="lbImg" src="" alt="Preview Foto" />
+            <p id="lbCaption"></p>
+            <button type="button" id="lbClose">Tutup</button>
+        </div>
+    </div>
+
+    <canvas id="confettiCanvas"></canvas>
+    <script src="script.js"></script>
+</body>
+
+</html>
