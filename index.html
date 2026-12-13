@@ -8,15 +8,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2026" />
 </head>
 
 <body>
 
-    <!-- Musik Latar -->
     <audio id="bgMusic" src="lagu.mp3" loop preload="auto"></audio>
 
-    <!-- Layar Amplop Pembuka -->
     <div class="envelope-screen" id="envelopeScreen">
         <div class="envelope-card" id="openEnvelopeBtn">
             <div class="postmark">14 • 12 • 2026</div>
@@ -27,16 +25,13 @@
         </div>
     </div>
 
-    <!-- Tombol Musik -->
     <button type="button" class="music-btn" id="musicToggle" aria-label="Kontrol Lagu">
         <span class="disc" id="musicDisc">🎵</span>
         <span id="musicLabel">Lagu Nyala</span>
     </button>
 
-    <!-- Halaman Buku Catatan Utama -->
     <main class="notebook" id="mainContent">
 
-        <!-- Bagian 1: Cover / Pembuka -->
         <header class="note-card cover-card">
             <div class="tape-strip tape-center"></div>
             <span class="mini-label">14 Desember 2026</span>
@@ -56,25 +51,24 @@
             </div>
         </header>
 
-        <!-- Bagian 2: Galeri Foto -->
         <section class="gallery-wrap">
             <h2 class="section-title">Beberapa Foto Kesukaanku 📸</h2>
             <p class="section-sub">ketuk fotonya kalau mau dilihat lebih besar</p>
 
             <div class="photo-list">
-                <figure class="photo-item tilt-a" data-caption="Salah satu foto favorit aku, cantik banget sih kamu🌷">
+                <figure class="photo-item tilt-a" data-caption="Salah satu foto favorit aku, cantik banget sih kamu 🌷">
                     <span class="tape-piece"></span>
                     <img src="foto1.jpg" alt="Kenangan 1" loading="lazy" />
                     <figcaption>cewee cantikk akuu🌷</figcaption>
                 </figure>
 
-                <figure class="photo-item tilt-b" data-caption="Tiap liat foto kamu, capek seharian langsung ilang ☁️">
+                <figure class="photo-item tilt-b" data-caption="Tiap lihat senyum kamu di sini, capek seharian langsung ilang ☁️">
                     <span class="tape-piece tape-mint"></span>
                     <img src="foto2.jpg" alt="Kenangan 2" loading="lazy" />
                     <figcaption>pacarku yang gemess ☁️</figcaption>
                 </figure>
 
-                <figure class="photo-item tilt-c" data-caption="kamu selalu jadi wanita favorit akuu🧸">
+                <figure class="photo-item tilt-c" data-caption="Semoga tahun-tahun berikutnya kita masih terus foto bareng kayak gini 🧸">
                     <span class="tape-piece tape-yellow"></span>
                     <img src="foto3.jpg" alt="Kenangan 3" loading="lazy" />
                     <figcaption>princess aku 🧸</figcaption>
@@ -82,7 +76,6 @@
             </div>
         </section>
 
-        <!-- Bagian 3: Surat Tulisan Tangan (Bahasa Santai & Tulus) -->
         <section class="note-card letter-card">
             <div class="tape-strip tape-left"></div>
             <h2 class="section-title">Sedikit Cerita Buat Kamu ✍️</h2>
@@ -106,12 +99,11 @@
                 Buka catatan kecil di bawah 💌
             </button>
             <div class="ps-box" id="secretPs">
-                <strong>Catatan tambahan:</strong><br> Kalau lagi capek sama hari-hari kamu, pulang ke aku ya. Jangan ngambek lama-lama kalau aku nyebelin, soalnya aku cuma pengen manja sama kamu aja hehe. Sekali lagi selamat ulang tahun, princess aku!
-                😘
+                <strong>Catatan tambahan:</strong><br>
+                Kalau lagi capek sama hari-hari kamu, pulang ke aku ya. Jangan ngambek lama-lama kalau aku nyebelin, soalnya aku cuma pengen manja sama kamu aja hehe. Sekali lagi selamat ulang tahun, princess aku! 😘
             </div>
         </section>
 
-        <!-- Bagian 4: Kue & Tiup Lilin -->
         <section class="note-card cake-card">
             <h2 class="section-title">Tiup Lilinnya Dulu 🕯️</h2>
             <p class="section-sub" id="wishHint">berdoa dulu dalam hati, habis itu ketuk apinya buat tiup</p>
@@ -129,7 +121,6 @@
             <button type="button" class="small-btn" id="relightBtn" hidden>Nyalain lilin lagi 🔥</button>
         </section>
 
-        <!-- Bagian 5: Kartu Harapan & Janji Manis -->
         <section class="note-card gacha-card-wrap">
             <h2 class="section-title">Kartu Janji Manis 🎴</h2>
             <p class="section-sub">ambil 1 kartu random berisi janji aku buat kamu di tahun baru ini</p>
@@ -144,7 +135,6 @@
             <button type="button" class="action-btn btn-butter" id="gachaBtn">Ambil Kartu 🎲</button>
         </section>
 
-        <!-- Bagian 6: Kotak Peluk Capybara -->
         <section class="note-card hug-card">
             <h2 class="section-title">Peluk Virtual Capybara 🦫</h2>
             <p class="section-sub">kalau lagi kangen atau butuh peluk, pencet aja tombolnya</p>
@@ -194,7 +184,6 @@
         </footer>
     </main>
 
-    <!-- Lightbox Lihat Foto -->
     <div class="lightbox" id="lightbox">
         <div class="lightbox-card">
             <img id="lbImg" src="" alt="Preview Foto" />
@@ -205,7 +194,7 @@
 
     <div class="emoji-burst-layer" id="emojiBurstLayer"></div>
     <canvas id="confettiCanvas"></canvas>
-    <script src="script.js"></script>
+    <script src="script.js?v=2026"></script>
 </body>
 
 </html>
